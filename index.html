@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Resume</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+    
+    :root {
+      --bg-color: #0d0d0d;
+      --text-color: #e0e0e0;
+      --accent-color: #39ff14;
+      --secondary-bg: #151515;
+      --tag-bg: #131d14;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 40px 20px 120px;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .status-label {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--bg-color);
+      font-size: 14px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .header {
+      margin-bottom: 40px;
+      max-width: 760px;
+    }
+    
+    .name {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: var(--text-color);
+    }
+    
+    .bio {
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+      opacity: 0.8;
+      overflow-wrap: anywhere;
+    }
+
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      border-right: .15em solid var(--accent-color);
+      white-space: nowrap;
+      animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+    }
+    
+    .section {
+      margin-bottom: 50px;
+    }
+    
+    .section-title {
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      color: var(--accent-color);
+    }
+    
+    .section-title::before {
+      content: "</>";
+      margin-right: 10px;
+    }
+    
+    .techs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .tech-item {
+      background-color: var(--secondary-bg);
+      padding: 12px 16px;
+      border-radius: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .tech-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(57, 255, 20, 0.1);
+    }
+    
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+    
+    .project-card {
+      background-color: var(--secondary-bg);
+      border-radius: 6px;
+      padding: 25px;
+      transition: transform 0.3s;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-3px);
+    }
+    
+    .project-title {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .project-desc {
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+    
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .tag {
+      background-color: var(--tag-bg);
+      color: var(--accent-color);
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    
+    .social-links {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-color);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      background-color: var(--secondary-bg);
+      transition: transform 0.2s;
+    }
+    
+    .social-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .social-link:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 3px;
+    }
+    
+    /* Work experience styling */
+    .work-experience {
+      border: 1px solid #1a1a1a;
+      border-radius: 8px;
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .job-title {
+      color: var(--accent-color);
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+    
+    .job-title::before {
+      content: "$ ";
+      opacity: 0.9;
+    }
+    
+    .company-date {
+      color: var(--text-color);
+      opacity: 0.7;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    
+    .job-responsibility {
+      margin-bottom: 10px;
+      padding-left: 25px;
+      position: relative;
+    }
+    
+    .job-responsibility::before {
+      content: ">";
+      position: absolute;
+      left: 0;
+      color: var(--accent-color);
+    }
+    
+    /* Subtle terminal scan effect */
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(57, 255, 20, 0.1);
+      opacity: 0.4;
+      z-index: 999;
+      pointer-events: none;
+      animation: scanline 8s linear infinite;
+    }
+    
+    /* Subtle text animations */
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 0.8s forwards;
+    }
+
+    /* Modified typewriter effect for current projects */
+    #typing-text {
+      display: inline-block;
+      border-right: 2px solid var(--accent-color);
+      margin: 0;
+      padding: 0;
+      min-width: 11ch;
+      animation: blink-caret .75s step-end infinite;
+    }
+    
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: var(--accent-color) }
+    }
+    
+    @keyframes scanline {
+      0% {
+        top: 0%;
+      }
+      100% {
+        top: 100%;
+      }
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .techs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .name {
+        font-size: 2.5rem;
+      }
+      
+      .social-links {
+        position: static;
+        margin: 30px auto 0;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .techs {
+        grid-template-columns: 1fr;
+      }
+      
+      .name {
+        font-size: 2rem;
+      }
+      
+      .social-links {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scanline"></div>
+  
+  <div class="container">
+    <header class="header">
+      <div class="status-label">CS Student @ GGSIPU</div>
+      <h1 class="name fade-in">Jaskaran Singh</h1>
+      <p class="bio fade-in">Third-year Computer Science student with a keen interest in Cybersecurity and Robotics. Passionate about building secure systems and autonomous robots.<br>Currently working on <span id="typing-text"></span></p>
+    </header>
+    
+    <section class="section">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects">
+        <div class="project-card fade-in" style="animation-delay: 0.1s;">
+          <h3 class="project-title">Custom IDS</h3>
+          <p class="project-desc">Developed an Intrusion Detection System using machine learning for real-time network threat detection</p>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Network Security</span>
+          </div>
+        </div>
+        
+        <div class="project-card fade-in" style="animation-delay: 0.2s;">
+          <h3 class="project-title">RAG QA App</h3>
+          <p class="project-desc">Built a question-answering system with OCR capabilities using Retrieval Augmented Generation</p>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">OCR</span>
+            <span class="tag">LLMs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <h2 class="section-title">Work Experience</h2>
+      <div class="work-experience fade-in" style="animation-delay: 0.3s;">
+        <h3 class="job-title">Networking and Systems Design Intern</h3>
+        <p class="company-date">Innovative Designs | April 2024 - September 2024</p>
+        
+        <div class="job-responsibility">Designed and implemented network infrastructure solutions</div>
+        <div class="job-responsibility">Developed automated system monitoring tools</div>
+        <div class="job-responsibility">Optimized network performance and security protocols</div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <h2 class="section-title">Tech Stack</h2>
+      <div class="techs">
+        <div class="tech-item fade-in" style="animation-delay: 0.4s;">Python</div>
+        <div class="tech-item fade-in" style="animation-delay: 0.45s;">Flask</div>
+        <div class="tech-item fade-in" style="animation-delay: 0.5s;">LangChain</div>
+        <div class="tech-item fade-in" style="animation-delay: 0.55s;">Robotics</div>
+        <div class="tech-item fade-in" style="animation-delay: 0.6s;">Cybersecurity</div>
+        <div class="tech-item fade-in" style="animation-delay: 0.65s;">Computer Vision</div>
+        <div class="tech-item fade-in" style="animation-delay: 0.7s;">Git</div>
+        <div class="tech-item fade-in" style="animation-delay: 0.8s;">Network Security</div>
+      </div>
+    </section>
+  </div>
+  
+  <div class="social-links">
+    <a href="https://github.com/zuxarido" class="social-link fade-in" target="_blank" rel="noopener noreferrer" style="animation-delay: 0.9s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+      </svg>
+      GitHub
+    </a>
+    <a href="https://x.com/jaskaransngh" class="social-link fade-in" target="_blank" rel="noopener noreferrer" style="animation-delay: 1s;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+      </svg>
+      Twitter
+    </a>
+  </div>
+  
+  <script>
+    // Text typing animation with proper typewriter effect
+    document.addEventListener('DOMContentLoaded', function() {
+      const typingElement = document.getElementById('typing-text');
+      const texts = ['RAG', 'IoT Devices', 'Agents', 'Malware Development'];
+      let textIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+      let typingDelay = 150; // Typing speed
+      let deletingDelay = 75; // Deleting speed
+      let newTextDelay = 2000; // Delay between words
+      
+      function type() {
+        const currentText = texts[textIndex];
+        
+        if (isDeleting) {
+          // Removing letter
+          typingElement.textContent = currentText.substring(0, charIndex - 1);
+          charIndex--;
+          typingDelay = deletingDelay;
+        } else {
+          // Adding letter
+          typingElement.textContent = currentText.substring(0, charIndex + 1);
+          charIndex++;
+          typingDelay = 150;
+        }
+        
+        // If word is complete
+        if (!isDeleting && charIndex === currentText.length) {
+          // Set delay before starting to delete
+          typingDelay = newTextDelay;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          // Move to next word when finished deleting
+          isDeleting = false;
+          textIndex = (textIndex + 1) % texts.length;
+        }
+        
+        setTimeout(type, typingDelay);
+      }
+      
+      // Start the typing animation
+      setTimeout(type, newTextDelay);
+      
+      // Subtle cursor blink effect in random places
+      setInterval(function() {
+        const randomTech = Math.floor(Math.random() * document.querySelectorAll('.tech-item').length);
+        const techItems = document.querySelectorAll('.tech-item');
+        if(techItems[randomTech]) {
+          techItems[randomTech].style.borderRight = '2px solid var(--accent-color)';
+          setTimeout(function() {
+            techItems[randomTech].style.borderRight = 'none';
+          }, 500);
+        }
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
